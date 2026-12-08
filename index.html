@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIHAN's Blocky Knowledge World · Minecraft Edition + Game</title>
+    <!-- Google Fonts: Press Start 2P (pixel font) + VT323 for retro Minecraft feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            image-rendering: pixelated;
+        }
+
+        /* ----- MINECRAFT / BLOCKY GLOBAL STYLES ----- */
+        body {
+            background-color: #1a1a1a;
+            background-image: 
+                linear-gradient(45deg, #2a2a2a 25%, transparent 25%),
+                linear-gradient(-45deg, #2a2a2a 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #2a2a2a 75%),
+                linear-gradient(-45deg, transparent 75%, #2a2a2a 75%);
+            background-size: 40px 40px;
+            background-position: 0 0, 0 20px, 20px -20px, -20px 0px;
+            font-family: 'VT323', monospace;
+            color: #ffffff;
+            padding: 20px 20px 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            line-height: 1.6;
+            image-rendering: pixelated;
+            overflow-x: hidden;
+        }
+
+        /* blocky borders with pixel shadows */
+        .block-border {
+            border: 4px solid #000000;
+            box-shadow: 
+                8px 8px 0px #000000,
+                inset -4px -4px 0px rgba(0,0,0,0.3),
+                inset 4px 4px 0px rgba(255,255,255,0.2);
+            border-radius: 0px;
+            background-color: #8b8b8b;
+            position: relative;
+        }
+
+        /* minecraft-style buttons */
+        .block-btn {
+            border: 4px solid #000000;
+            box-shadow: 
+                6px 6px 0px #000000,
+                inset -4px -4px 0px rgba(0,0,0,0.4),
+                inset 4px 4px 0px rgba(255,255,255,0.3);
+            border-radius: 0px;
+            background-color: #7cb342;
+            font-family: 'Press Start 2P', cursive;
+            font-weight: 400;
+            font-size: 0.8rem;
+            padding: 14px 20px;
+            cursor: pointer;
+            transition: all 0.05s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: #ffffff;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 0px #000000;
+            position: relative;
+            user-select: none;
+        }
+
+        /* minecraft push-down effect */
+        .block-btn:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 
+                4px 4px 0px #000000,
+                inset -4px -4px 0px rgba(0,0,0,0.4),
+                inset 4px 4px 0px rgba(255,255,255,0.3);
+            background-color: #8bc34a;
+        }
+
+        .block-btn:active {
+            transform: translate(6px, 6px);
+            box-shadow: 
+                0px 0px 0px #000000,
+                inset -4px -4px 0px rgba(0,0,0,0.4),
+                inset 4px 4px 0px rgba(255,255,255,0.3);
+            transition: all 0.02s;
+        }
+
+        /* specific button colors */
+        .btn-dirt { background-color: #8b5a2b; }
+        .btn-dirt:hover { background-color: #a0703a; }
+        .btn-stone { background-color: #7a7a7a; }
+        .btn-stone:hover { background-color: #8a8a8a; }
+        .btn-diamond { background-color: #4dd0e1; color: #000; text-shadow: none; }
+        .btn-diamond:hover { background-color: #6ee7f5; }
+        .btn-gold { background-color: #ffd54f; color: #000; text-shadow: none; }
+        .btn-gold:hover { background-color: #ffe082; }
+        .btn-redstone { background-color: #e53935; }
+        .btn-redstone:hover { background-color: #ef5350; }
+        .btn-emerald { background-color: #43a047; }
+        .btn-emerald:hover { background-color: #66bb6a; }
+        .btn-purple { background-color: #7b1fa2; }
+        .btn-purple:hover { background-color: #9c27b0; }
+
+        /* container */
+        .site-wrapper {
+            max-width: 1280px;
+            width: 100%;
+        }
+
+        /* header */
+        .main-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            background: #5d4037;
+            background-image: 
+                linear-gradient(90deg, rgba(0,0,0,0.15) 1px, transparent 1px),
+                linear-gradient(rgba(0,0,0,0.15) 1px, transparent 1px);
+            background-size: 20px 20px;
+            padding: 20px 25px;
+            margin-bottom: 30px;
+            border: 4px solid #000;
+            box-shadow: 8px 8px 0 #000;
+            position: relative;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar {
+            width: 64px;
+            height: 64px;
+            background: #7cb342;
+            border: 4px solid #000;
+            box-shadow: 4px 4px 0 #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            color: black;
+            background-image: 
+                linear-gradient(45deg, #8bc34a 25%, transparent 25%),
+                linear-gradient(-45deg, #8bc34a 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #689f38 75%),
+                linear-gradient(-45deg, transparent 75%, #689f38 75%);
+            background-size: 16px 16px;
+            background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+        }
+
+        .logo-area h1 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1.4rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            color: #ffffff;
+            text-shadow: 3px 3px 0 #000000;
+            line-height: 1.6;
+        }
+
+        .logo-area h1 span {
+            background: #7cb342;
+            padding: 4px 10px;
+            border: 3px solid #000;
+            display: inline-block;
+            transform: rotate(-1deg);
+            color: #ffffff;
+            text-shadow: 2px 2px 0 #000;
+        }
+
+        /* admin bar */
+        .admin-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            background: #37474f;
+            background-image: 
+                linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px),
+                linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 15px 15px;
+            border: 4px solid #000;
+            box-shadow: 6px 6px 0 #000;
+            padding: 12px 18px;
+        }
+
+        .admin-bar .block-btn {
+            background: #ffd54f;
+            color: #000;
+            text-shadow: none;
+            font-size: 0.7rem;
+            padding: 10px 14px;
+        }
+
+        .admin-bar .block-btn:hover {
+            background: #ffe082;
+        }
+
+        /* hero section */
+        .hero {
+            background: #2e7d32;
+            background-image: 
+                linear-gradient(45deg, rgba(0,0,0,0.1) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(0,0,0,0.1) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, rgba(0,0,0,0.1) 75%),
+                linear-gradient(-45deg, transparent 75%, rgba(0,0,0,0.1) 75%);
+            background-size: 30px 30px;
+            background-position: 0 0, 0 15px, 15px -15px, -15px 0px;
+            border: 4px solid #000;
+            box-shadow: 10px 10px 0 #000;
+            padding: 40px 30px;
+            margin-bottom: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            flex: 2 1 300px;
+        }
+
+        .hero-content h2 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1.5rem;
+            font-weight: 400;
+            line-height: 2;
+            color: #ffffff;
+            text-shadow: 4px 4px 0 #000000;
+        }
+
+        .hero-content h2 .highlight {
+            background: #ffd54f;
+            padding: 4px 12px;
+            border: 3px solid #000;
+            display: inline-block;
+            transform: rotate(-1deg);
+            color: #000;
+            text-shadow: none;
+        }
+
+        .hero-content p {
+            font-size: 1.4rem;
+            margin-top: 18px;
+            font-weight: 400;
+            background: #5d4037;
+            padding: 14px 20px;
+            border: 3px solid #000;
+            box-shadow: 5px 5px 0 #000;
+            display: inline-block;
+            color: #ffffff;
+            font-family: 'VT323', monospace;
+        }
+
+        .hero-avatar-big {
+            flex: 1 1 150px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-avatar-big .big-avatar {
+            width: 160px;
+            height: 160px;
+            background: #4dd0e1;
+            border: 4px solid #000;
+            box-shadow: 8px 8px 0px #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            font-weight: 700;
+            color: #2e2e2e;
+            background-image: 
+                linear-gradient(45deg, #26c6da 25%, transparent 25%),
+                linear-gradient(-45deg, #26c6da 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #00acc1 75%),
+                linear-gradient(-45deg, transparent 75%, #00acc1 75%);
+            background-size: 24px 24px;
+            background-position: 0 0, 0 12px, 12px -12px, -12px 0px;
+            transform: rotate(3deg);
+        }
+
+        /* section title */
+        .section-title {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #ffd54f;
+            padding: 14px 28px;
+            border: 4px solid #000;
+            box-shadow: 6px 6px 0 #000;
+            width: fit-content;
+            color: #000;
+            text-shadow: 2px 2px 0 #ffffff80;
+        }
+
+        /* knowledge grid */
+        .knowledge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .knowledge-card {
+            background: #8d6e63;
+            background-image: 
+                linear-gradient(45deg, rgba(0,0,0,0.1) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(0,0,0,0.1) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, rgba(0,0,0,0.1) 75%),
+                linear-gradient(-45deg, transparent 75%, rgba(0,0,0,0.1) 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+            border: 4px solid #000;
+            box-shadow: 8px 8px 0px #000;
+            padding: 25px 20px 20px;
+            transition: transform 0.05s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            word-break: break-word;
+            position: relative;
+        }
+
+        .knowledge-card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 11px 11px 0px #000;
+        }
+
+        .knowledge-card h3 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.9rem;
+            font-weight: 400;
+            border-bottom: 4px dashed #000;
+            padding-bottom: 12px;
+            margin-bottom: 8px;
+            color: #ffffff;
+            text-shadow: 2px 2px 0 #000000;
+            line-height: 1.6;
+        }
+
+        .knowledge-card p {
+            font-size: 1.3rem;
+            font-family: 'VT323', monospace;
+            font-weight: 400;
+            color: #f5f5f5;
+            flex: 1;
+            text-shadow: 1px 1px 0 #00000080;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.1rem;
+            color: #ffd54f;
+            font-weight: 400;
+            margin-top: 8px;
+            font-family: 'VT323', monospace;
+        }
+
+        .delete-btn {
+            background: #e53935;
+            border: 3px solid #000;
+            box-shadow: 3px 3px 0 black;
+            padding: 6px 14px;
+            font-weight: 400;
+            cursor: pointer;
+            transition: all 0.05s;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.55rem;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .delete-btn:active {
+            transform: translate(3px, 3px);
+            box-shadow: 0 0 0 black;
+        }
+
+        /* ========== GAME SECTION ========== */
+        .game-section {
+            background: #1e2a1e;
+            background-image: 
+                linear-gradient(45deg, rgba(0,255,0,0.05) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(0,255,0,0.05) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, rgba(0,255,0,0.05) 75%),
+                linear-gradient(-45deg, transparent 75%, rgba(0,255,0,0.05) 75%);
+            background-size: 30px 30px;
+            border: 4px solid #000;
+            box-shadow: 10px 10px 0 #000;
+            padding: 30px 25px;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .game-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .game-header h2 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1.1rem;
+            color: #7cb342;
+            text-shadow: 3px 3px 0 #000;
+            line-height: 1.8;
+        }
+
+        .game-stats {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            background: #263238;
+            border: 3px solid #000;
+            box-shadow: 4px 4px 0 #000;
+            padding: 10px 18px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.7rem;
+            color: #ffd54f;
+            text-shadow: 2px 2px 0 #000;
+        }
+
+        .stat-box span {
+            color: #4dd0e1;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto 25px;
+        }
+
+        .game-tile {
+            aspect-ratio: 1;
+            background: #4a4a4a;
+            border: 4px solid #000;
+            box-shadow: 5px 5px 0 #000;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            transition: all 0.1s ease;
+            user-select: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-tile:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 7px 7px 0 #000;
+        }
+
+        .game-tile:active {
+            transform: translate(3px, 3px);
+            box-shadow: 2px 2px 0 #000;
+        }
+
+        .game-tile.revealed {
+            background: #8bc34a;
+            cursor: default;
+            animation: pop 0.2s ease;
+        }
+
+        .game-tile.revealed:hover {
+            transform: none;
+            box-shadow: 5px 5px 0 #000;
+        }
+
+        .game-tile.matched {
+            background: #ffd54f;
+            cursor: default;
+            animation: matchBounce 0.4s ease;
+        }
+
+        .game-tile.matched:hover {
+            transform: none;
+            box-shadow: 5px 5px 0 #000;
+        }
+
+        .game-tile.wrong {
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.8); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes matchBounce {
+            0% { transform: scale(1); }
+            30% { transform: scale(1.2) rotate(5deg); }
+            60% { transform: scale(0.9) rotate(-5deg); }
+            100% { transform: scale(1) rotate(0); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            50% { transform: translateX(6px); }
+            75% { transform: translateX(-4px); }
+        }
+
+        .game-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .game-message {
+            text-align: center;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.8rem;
+            margin-top: 20px;
+            color: #ffd54f;
+            text-shadow: 2px 2px 0 #000;
+            line-height: 2;
+            min-height: 30px;
+        }
+
+        /* footer */
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            border-top: 4px solid #000;
+            padding-top: 25px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.7rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            background: #5d4037;
+            padding: 25px;
+            border: 4px solid #000;
+            box-shadow: 8px 8px 0 black;
+            color: #ffffff;
+            line-height: 2;
+        }
+
+        .footer .avatar-small {
+            width: 50px;
+            height: 50px;
+            font-size: 2rem;
+            background: #7cb342;
+            border: 3px solid #000;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 3px 3px 0 black;
+            background-image: 
+                linear-gradient(45deg, #8bc34a 25%, transparent 25%),
+                linear-gradient(-45deg, #8bc34a 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #689f38 75%),
+                linear-gradient(-45deg, transparent 75%, #689f38 75%);
+            background-size: 12px 12px;
+        }
+
+        /* modals */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.15s;
+        }
+
+        .modal-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .modal {
+            background: #8d6e63;
+            background-image: 
+                linear-gradient(45deg, rgba(0,0,0,0.1) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(0,0,0,0.1) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, rgba(0,0,0,0.1) 75%),
+                linear-gradient(-45deg, transparent 75%, rgba(0,0,0,0.1) 75%);
+            background-size: 20px 20px;
+            border: 5px solid #000;
+            box-shadow: 12px 12px 0 black;
+            padding: 35px 30px;
+            max-width: 480px;
+            width: 90%;
+            position: relative;
+            font-family: 'VT323', monospace;
+        }
+
+        .modal h3 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #ffffff;
+            text-shadow: 3px 3px 0 #000;
+            line-height: 1.8;
+        }
+
+        .modal input, .modal textarea {
+            width: 100%;
+            padding: 14px 18px;
+            font-family: 'VT323', monospace;
+            font-weight: 400;
+            font-size: 1.3rem;
+            border: 4px solid black;
+            box-shadow: 4px 4px 0 black;
+            margin-bottom: 20px;
+            background: #f5f5f5;
+            outline: none;
+            color: #1a1a1a;
+        }
+
+        .modal input:focus, .modal textarea:focus {
+            box-shadow: 6px 6px 0 black;
+            transform: translate(-2px, -2px);
+            background: #ffffff;
+        }
+
+        .modal .modal-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .modal .block-btn {
+            font-size: 0.7rem;
+            padding: 12px 18px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 12px;
+            right: 18px;
+            background: #e53935;
+            border: 3px solid #000;
+            width: 40px;
+            height: 40px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 4px 4px 0 black;
+            transition: 0.05s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-family: 'Press Start 2P', cursive;
+        }
+
+        .close-modal:active {
+            transform: translate(4px, 4px);
+            box-shadow: 0 0 0 black;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* admin unlock state */
+        .admin-logged-in .admin-login-btn {
+            display: none;
+        }
+
+        .admin-logged-in .admin-actions {
+            display: flex !important;
+        }
+
+        .admin-actions {
+            display: none;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* floating decorative blocks */
+        .floating-block {
+            position: fixed;
+            width: 30px;
+            height: 30px;
+            background: #7cb342;
+            border: 3px solid #000;
+            box-shadow: 4px 4px 0 #000;
+            z-index: -1;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        /* CLICK EFFECTS - particles */
+        .click-particle {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            border: 2px solid #000;
+            pointer-events: none;
+            z-index: 10000;
+            animation: particleFly 0.6s ease-out forwards;
+        }
+
+        @keyframes particleFly {
+            0% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) rotate(360deg) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .click-ripple {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border: 4px solid #ffd54f;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            animation: rippleExpand 0.5s ease-out forwards;
+        }
+
+        @keyframes rippleExpand {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* screen shake on important clicks */
+        .screen-shake {
+            animation: screenShake 0.3s ease;
+        }
+
+        @keyframes screenShake {
+            0%, 100% { transform: translate(0, 0); }
+            20% { transform: translate(-4px, 2px); }
+            40% { transform: translate(4px, -2px); }
+            60% { transform: translate(-2px, 4px); }
+            80% { transform: translate(2px, -4px); }
+        }
+
+        /* responsiveness */
+        @media (max-width: 700px) {
+            .main-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .hero-content h2 {
+                font-size: 1.1rem;
+            }
+            .hero-avatar-big .big-avatar {
+                width: 120px;
+                height: 120px;
+                font-size: 3.5rem;
+            }
+            .logo-area h1 {
+                font-size: 1rem;
+            }
+            .section-title {
+                font-size: 0.9rem;
+            }
+            .game-tile {
+                font-size: 1.8rem;
+            }
+            .game-grid {
+                gap: 10px;
+            }
+            .game-header h2 {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* pixelated scrollbar for extra flair */
+        ::-webkit-scrollbar {
+            width: 16px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #2a2a2a;
+            border: 2px solid #000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #7cb342;
+            border: 3px solid #000;
+            box-shadow: 2px 2px 0 #000;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8bc34a;
+        }
+    </style>
+</head>
+<body>
+    <!-- floating decorative blocks -->
+    <div class="floating-block" style="top: 10%; left: 5%; background: #4dd0e1;"></div>
+    <div class="floating-block" style="top: 60%; right: 8%; background: #ffd54f; transform: rotate(15deg);"></div>
+    <div class="floating-block" style="bottom: 15%; left: 12%; background: #e53935; transform: rotate(-10deg);"></div>
+    <div class="floating-block" style="top: 30%; right: 3%; background: #8d6e63;"></div>
+
+    <div class="site-wrapper">
+        <!-- ========== HEADER + ADMIN BAR ========== -->
+        <header class="main-header">
+            <div class="logo-area">
+                <div class="avatar">⛏️</div>
+                <h1><span>NIHAN's</span> Blocky Knowledge World</h1>
+            </div>
+            <!-- ADMIN BAR -->
+            <div class="admin-bar" id="adminBar">
+                <!-- Login button visible by default -->
+                <button class="block-btn admin-login-btn btn-gold" id="adminLoginBtn">🔐 Admin Login</button>
+
+                <!-- Admin actions (hidden until logged in) -->
+                <div class="admin-actions" id="adminActions">
+                    <button class="block-btn btn-emerald" id="addPostBtn">➕ Add New Knowledge Post</button>
+                    <button class="block-btn btn-diamond" id="editBioBtn">✏️ Edit Bio</button>
+                    <button class="block-btn btn-redstone" id="logoutBtn">🚪 Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ========== HERO SECTION ========== -->
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Welcome to <span class="highlight">NIHAN's</span> Knowledge World</h2>
+                <p>✨ Fun facts, tutorials & blocky wisdom ✨</p>
+            </div>
+            <div class="hero-avatar-big">
+                <div class="big-avatar">😎</div>
+            </div>
+        </section>
+
+        <!-- ========== KNOWLEDGE SECTION ========== -->
+        <h2 class="section-title">📚 Knowledge Cards</h2>
+        <div class="knowledge-grid" id="knowledgeGrid">
+            <!-- Cards will be injected by JS + localStorage -->
+        </div>
+
+        <!-- ========== MINI GAME: MEMORY MATCH ========== -->
+        <section class="game-section">
+            <div class="game-header">
+                <h2>🎮 Memory Block Match</h2>
+                <div class="game-stats">
+                    <div class="stat-box">MOVES: <span id="moveCount">0</span></div>
+                    <div class="stat-box">MATCHED: <span id="matchCount">0</span>/8</div>
+                </div>
+            </div>
+            <div class="game-grid" id="gameGrid">
+                <!-- Tiles injected by JS -->
+            </div>
+            <div class="game-message" id="gameMessage">Find all matching pairs!</div>
+            <div class="game-controls">
+                <button class="block-btn btn-gold" id="resetGameBtn">🔄 New Game</button>
+            </div>
+        </section>
+
+        <!-- ========== FOOTER ========== -->
+        <footer class="footer">
+            <span class="avatar-small">👋</span>
+            <span>Made with 💛 by NIHAN · Minecraft Edition</span>
+        </footer>
+    </div>
+
+    <!-- ========== LOGIN MODAL ========== -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal">
+            <button class="close-modal" id="closeLoginModal">✕</button>
+            <h3>🔐 Admin Login</h3>
+            <p style="margin-bottom:18px; font-weight:400; font-size:1.3rem; color:#fff; text-shadow:1px 1px 0 #000;">Enter password for NIHAN</p>
+            <input type="password" id="passwordInput" placeholder="Enter password..." autocomplete="off">
+            <div class="modal-actions">
+                <button class="block-btn btn-emerald" id="submitLoginBtn">Enter</button>
+                <button class="block-btn btn-stone" id="cancelLoginBtn">Cancel</button>
+            </div>
+            <p id="loginError" style="color:#ff5252; margin-top:18px; font-weight:400; display:none; font-size:1.3rem; text-shadow:1px 1px 0 #000;">❌ Wrong password!</p>
+        </div>
+    </div>
+
+    <!-- ========== ADD POST MODAL ========== -->
+    <div class="modal-overlay" id="addPostModal">
+        <div class="modal">
+            <button class="close-modal" id="closeAddModal">✕</button>
+            <h3>➕ New Knowledge Post</h3>
+            <input type="text" id="postTitle" placeholder="Title (e.g., Fun fact about space)">
+            <textarea id="postContent" rows="4" placeholder="Write your knowledge..."></textarea>
+            <div class="modal-actions">
+                <button class="block-btn btn-diamond" id="publishPostBtn">Publish</button>
+                <button class="block-btn btn-stone" id="cancelAddBtn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== EDIT BIO MODAL ========== -->
+    <div class="modal-overlay" id="editBioModal">
+        <div class="modal">
+            <button class="close-modal" id="closeBioModal">✕</button>
+            <h3>✏️ Edit Bio</h3>
+            <input type="text" id="bioInput" placeholder="Write something about NIHAN...">
+            <div class="modal-actions">
+                <button class="block-btn btn-diamond" id="saveBioBtn">Save Bio</button>
+                <button class="block-btn btn-stone" id="cancelBioBtn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function(){
+            // ---------- CONSTANTS ----------
+            const ADMIN_PASSWORD = "Nihan#Cartoon2026!Secure";  // exact hardcoded password
+            const STORAGE_KEY_POSTS = "nihan_knowledge_posts";
+            const STORAGE_KEY_LOGGED = "nihan_admin_logged";
+            const STORAGE_KEY_BIO = "nihan_bio";
+
+            // ---------- DEFAULT POSTS (Minecraft-themed) ----------
+            const defaultPosts = [
+                { id: '1', title: '⛏️ Diamond Mining Tips', content: 'Diamonds spawn at Y-level -58. Always bring a water bucket to deal with lava lakes. And don\'t dig straight down!', date: '2025-04-01' },
+                { id: '2', title: '🐷 Piglin Bartering', content: 'Throw gold ingots at Piglins to get ender pearls, fire resistance potions, and even enchanted books. Keep your gold armor on to avoid aggression!', date: '2025-04-02' },
+                { id: '3', title: '🌳 Efficient Tree Farm', content: 'Use a 2x2 spruce setup for massive wood yields. Bone meal the saplings and watch them grow instantly. Combine with a hopper system for auto-collection.', date: '2025-04-03' },
+                { id: '4', title: '🧪 Brewing Basics', content: 'Start with a water bottle + nether wart = awkward potion. Add blaze powder for strength, or ghast tear for regeneration. Never skip the fuel!', date: '2025-04-04' },
+                { id: '5', title: '🏰 Redstone for Beginners', content: 'Redstone dust carries signals up to 15 blocks. Use repeaters to extend range and comparators for logic gates. Start simple with a piston door!', date: '2025-04-05' },
+                { id: '6', title: '🌙 Surviving the First Night', content: 'Punch trees → craft crafting table → wooden pickaxe → stone tools. Dig into a hillside, place a door, and light it with torches. Sleep through the night!', date: '2025-04-06' }
+            ];
+
+            // ---------- STATE ----------
+            let posts = [];
+            let isLoggedIn = false;
+
+            // DOM elements
+            const grid = document.getElementById('knowledgeGrid');
+            const adminBar = document.getElementById('adminBar');
+            const adminLoginBtn = document.getElementById('adminLoginBtn');
+            const adminActions = document.getElementById('adminActions');
+            const addPostBtn = document.getElementById('addPostBtn');
+            const editBioBtn = document.getElementById('editBioBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+
+            // Modals
+            const loginModal = document.getElementById('loginModal');
+            const addPostModal = document.getElementById('addPostModal');
+            const editBioModal = document.getElementById('editBioModal');
+            const passwordInput = document.getElementById('passwordInput');
+            const loginError = document.getElementById('loginError');
+            const postTitle = document.getElementById('postTitle');
+            const postContent = document.getElementById('postContent');
+            const bioInput = document.getElementById('bioInput');
+
+            // close buttons
+            document.getElementById('closeLoginModal').addEventListener('click', ()=> toggleModal(loginModal, false));
+            document.getElementById('cancelLoginBtn').addEventListener('click', ()=> toggleModal(loginModal, false));
+            document.getElementById('closeAddModal').addEventListener('click', ()=> toggleModal(addPostModal, false));
+            document.getElementById('cancelAddBtn').addEventListener('click', ()=> toggleModal(addPostModal, false));
+            document.getElementById('closeBioModal').addEventListener('click', ()=> toggleModal(editBioModal, false));
+            document.getElementById('cancelBioBtn').addEventListener('click', ()=> toggleModal(editBioModal, false));
+
+            // ---------- CLICK EFFECTS ----------
+            const blockColors = ['#7cb342', '#ffd54f', '#4dd0e1', '#e53935', '#8d6e63', '#7b1fa2'];
+            
+            document.addEventListener('click', function(e) {
+                // Only trigger for buttons, tiles, and interactive elements
+                const target = e.target.closest('button, .game-tile, .knowledge-card, .avatar, .big-avatar, .footer .avatar-small');
+                if (!target) return;
+                
+                createClickEffect(e.clientX, e.clientY);
+                
+                // Screen shake for big buttons
+                if (target.classList.contains('block-btn') || target.classList.contains('game-tile')) {
+                    document.body.classList.add('screen-shake');
+                    setTimeout(() => document.body.classList.remove('screen-shake'), 300);
+                }
+            });
+
+            function createClickEffect(x, y) {
+                // Create ripple
+                const ripple = document.createElement('div');
+                ripple.className = 'click-ripple';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                document.body.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 500);
+
+                // Create particles
+                const particleCount = 6;
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'click-particle';
+                    const color = blockColors[Math.floor(Math.random() * blockColors.length)];
+                    particle.style.background = color;
+                    particle.style.left = x + 'px';
+                    particle.style.top = y + 'px';
+                    
+                    const angle = (Math.PI * 2 * i) / particleCount + Math.random() * 0.5;
+                    const distance = 50 + Math.random() * 60;
+                    const tx = Math.cos(angle) * distance;
+                    const ty = Math.sin(angle) * distance;
+                    
+                    particle.style.setProperty('--tx', tx + 'px');
+                    particle.style.setProperty('--ty', ty + 'px');
+                    particle.style.animationDelay = (Math.random() * 0.1) + 's';
+                    
+                    document.body.appendChild(particle);
+                    setTimeout(() => particle.remove(), 700);
+                }
+            }
+
+            // ---------- helper functions ----------
+            function toggleModal(modal, show) {
+                if (show) modal.classList.add('active');
+                else modal.classList.remove('active');
+            }
+
+            // render posts from array
+            function renderPosts() {
+                if (!grid) return;
+                if (posts.length === 0) {
+                    grid.innerHTML = `<div class="knowledge-card" style="grid-column:1/-1; text-align:center; padding:50px;">✨ No knowledge posts yet. Add one! ✨</div>`;
+                    return;
+                }
+                grid.innerHTML = posts.map(post => `
+                    <div class="knowledge-card" data-id="${post.id}">
+                        <h3>${escapeHTML(post.title)}</h3>
+                        <p>${escapeHTML(post.content)}</p>
+                        <div class="card-meta">
+                            <span>📅 ${post.date || 'just now'}</span>
+                            ${isLoggedIn ? `<button class="delete-btn" data-id="${post.id}">🗑️ Delete</button>` : ''}
+                        </div>
+                    </div>
+                `).join('');
+
+                // attach delete listeners if logged in
+                if (isLoggedIn) {
+                    document.querySelectorAll('.delete-btn').forEach(btn => {
+                        btn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            const id = btn.getAttribute('data-id');
+                            deletePost(id);
+                        });
+                    });
+                }
+            }
+
+            // simple escape
+            function escapeHTML(str) {
+                return String(str).replace(/[&<>"]/g, function(m) {
+                    if (m === '&') return '&amp;';
+                    if (m === '<') return '&lt;';
+                    if (m === '>') return '&gt;';
+                    if (m === '"') return '&quot;';
+                    return m;
+                });
+            }
+
+            // save posts to localStorage
+            function savePosts() {
+                localStorage.setItem(STORAGE_KEY_POSTS, JSON.stringify(posts));
+            }
+
+            // delete post by id
+            function deletePost(id) {
+                if (!isLoggedIn) return;
+                posts = posts.filter(p => p.id !== id);
+                savePosts();
+                renderPosts();
+            }
+
+            // load posts from localStorage or defaults
+            function loadPosts() {
+                const stored = localStorage.getItem(STORAGE_KEY_POSTS);
+                if (stored) {
+                    try {
+                        posts = JSON.parse(stored);
+                    } catch(e) {
+                        posts = [...defaultPosts];
+                    }
+                } else {
+                    posts = [...defaultPosts];
+                    savePosts();
+                }
+                renderPosts();
+            }
+
+            // ---------- ADMIN LOGIN STATE ----------
+            function setLoggedInState(logged) {
+                isLoggedIn = logged;
+                localStorage.setItem(STORAGE_KEY_LOGGED, logged ? 'true' : 'false');
+
+                if (logged) {
+                    adminBar.classList.add('admin-logged-in');
+                    adminActions.style.display = 'flex';
+                    adminLoginBtn.style.display = 'none';
+                } else {
+                    adminBar.classList.remove('admin-logged-in');
+                    adminActions.style.display = 'none';
+                    adminLoginBtn.style.display = 'inline-flex';
+                }
+                // Re-render posts to show/hide delete buttons
+                renderPosts();
+            }
+
+            // check stored login state
+            function checkLoginState() {
+                const stored = localStorage.getItem(STORAGE_KEY_LOGGED);
+                const logged = stored === 'true';
+                setLoggedInState(logged);
+            }
+
+            // ---------- ADMIN LOGIN FLOW ----------
+            adminLoginBtn.addEventListener('click', () => {
+                passwordInput.value = '';
+                loginError.style.display = 'none';
+                toggleModal(loginModal, true);
+                passwordInput.focus();
+            });
+
+            document.getElementById('submitLoginBtn').addEventListener('click', () => {
+                const pwd = passwordInput.value.trim();
+                if (pwd === ADMIN_PASSWORD) {
+                    setLoggedInState(true);
+                    toggleModal(loginModal, false);
+                    passwordInput.value = '';
+                    loginError.style.display = 'none';
+                } else {
+                    loginError.style.display = 'block';
+                    passwordInput.value = '';
+                    passwordInput.focus();
+                }
+            });
+
+            // allow enter key in password
+            passwordInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    document.getElementById('submitLoginBtn').click();
+                }
+            });
+
+            // logout
+            logoutBtn.addEventListener('click', () => {
+                setLoggedInState(false);
+            });
+
+            // ---------- ADD POST (admin only) ----------
+            addPostBtn.addEventListener('click', () => {
+                if (!isLoggedIn) return;
+                postTitle.value = '';
+                postContent.value = '';
+                toggleModal(addPostModal, true);
+                postTitle.focus();
+            });
+
+            document.getElementById('publishPostBtn').addEventListener('click', () => {
+                if (!isLoggedIn) return;
+                const title = postTitle.value.trim();
+                const content = postContent.value.trim();
+                if (!title || !content) {
+                    alert('Please fill in both title and content!');
+                    return;
+                }
+                const newPost = {
+                    id: Date.now().toString(),
+                    title: title,
+                    content: content,
+                    date: new Date().toISOString().split('T')[0]
+                };
+                posts.unshift(newPost); // newest first
+                savePosts();
+                renderPosts();
+                toggleModal(addPostModal, false);
+            });
+
+            // ---------- EDIT BIO (admin only) ----------
+            editBioBtn.addEventListener('click', () => {
+                if (!isLoggedIn) return;
+                const storedBio = localStorage.getItem(STORAGE_KEY_BIO) || 'NIHAN is a Minecraft-loving knowledge sharer who builds tutorials block by block! ⛏️✨';
+                bioInput.value = storedBio;
+                toggleModal(editBioModal, true);
+                bioInput.focus();
+            });
+
+            document.getElementById('saveBioBtn').addEventListener('click', () => {
+                if (!isLoggedIn) return;
+                const newBio = bioInput.value.trim();
+                if (newBio) {
+                    localStorage.setItem(STORAGE_KEY_BIO, newBio);
+                    const heroP = document.querySelector('.hero-content p');
+                    if (heroP) {
+                        heroP.textContent = newBio;
+                    }
+                }
+                toggleModal(editBioModal, false);
+            });
+
+            // load bio into hero if exists
+            function loadBio() {
+                const storedBio = localStorage.getItem(STORAGE_KEY_BIO);
+                if (storedBio) {
+                    const heroP = document.querySelector('.hero-content p');
+                    if (heroP) heroP.textContent = storedBio;
+                }
+            }
+
+            // =============================================
+            // ---------- MEMORY MATCH GAME ----------
+            // =============================================
+            const gameGrid = document.getElementById('gameGrid');
+            const moveCountEl = document.getElementById('moveCount');
+            const matchCountEl = document.getElementById('matchCount');
+            const gameMessage = document.getElementById('gameMessage');
+            const resetGameBtn = document.getElementById('resetGameBtn');
+
+            const blockEmojis = ['⛏️', '💎', '🌳', '🧪', '🏰', '🌙', '🐷', '🔥'];
+            let gameCards = [];
+            let flippedCards = [];
+            let matchedPairs = 0;
+            let moves = 0;
+            let lockBoard = false;
+
+            function initGame() {
+                // Reset state
+                flippedCards = [];
+                matchedPairs = 0;
+                moves = 0;
+                lockBoard = false;
+                moveCountEl.textContent = '0';
+                matchCountEl.textContent = '0';
+                gameMessage.textContent = 'Find all matching pairs!';
+                gameMessage.style.color = '#ffd54f';
+
+                // Create deck: duplicate each emoji
+                const deck = [...blockEmojis, ...blockEmojis];
+                // Shuffle
+                for (let i = deck.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [deck[i], deck[j]] = [deck[j], deck[i]];
+                }
+
+                // Build grid
+                gameGrid.innerHTML = '';
+                deck.forEach((emoji, index) => {
+                    const tile = document.createElement('div');
+                    tile.className = 'game-tile';
+                    tile.dataset.emoji = emoji;
+                    tile.dataset.index = index;
+                    tile.textContent = ''; // hidden initially
+                    tile.addEventListener('click', () => handleTileClick(tile));
+                    gameGrid.appendChild(tile);
+                });
+            }
+
+            function handleTileClick(tile) {
+                if (lockBoard) return;
+                if (tile.classList.contains('matched') || tile.classList.contains('revealed')) return;
+                if (flippedCards.length === 2) return;
+
+                // Reveal
+                tile.classList.add('revealed');
+                tile.textContent = tile.dataset.emoji;
+                flippedCards.push(tile);
+
+                if (flippedCards.length === 2) {
+                    moves++;
+                    moveCountEl.textContent = moves;
+                    checkMatch();
+                }
+            }
+
+            function checkMatch() {
+                const [card1, card2] = flippedCards;
+                const isMatch = card1.dataset.emoji === card2.dataset.emoji;
+
+                if (isMatch) {
+                    // Match!
+                    card1.classList.add('matched');
+                    card2.classList.add('matched');
+                    card1.classList.remove('revealed');
+                    card2.classList.remove('revealed');
+                    matchedPairs++;
+                    matchCountEl.textContent = matchedPairs;
+                    flippedCards = [];
+
+                    // Play a little effect on match
+                    const rect = card1.getBoundingClientRect();
+                    createClickEffect(rect.left + rect.width/2, rect.top + rect.height/2);
+
+                    if (matchedPairs === blockEmojis.length) {
+                        gameMessage.textContent = '🎉 YOU WIN! All blocks matched! 🎉';
+                        gameMessage.style.color = '#7cb342';
+                        // Confetti effect
+                        for (let i = 0; i < 5; i++) {
+                            setTimeout(() => {
+                                createClickEffect(
+                                    window.innerWidth / 2 + (Math.random() - 0.5) * 400,
+                                    window.innerHeight / 2 + (Math.random() - 0.5) * 300
+                                );
+                            }, i * 150);
+                        }
+                    }
+                } else {
+                    // No match
+                    lockBoard = true;
+                    card1.classList.add('wrong');
+                    card2.classList.add('wrong');
+                    setTimeout(() => {
+                        card1.classList.remove('revealed', 'wrong');
+                        card2.classList.remove('revealed', 'wrong');
+                        card1.textContent = '';
+                        card2.textContent = '';
+                        flippedCards = [];
+                        lockBoard = false;
+                    }, 700);
+                }
+            }
+
+            resetGameBtn.addEventListener('click', initGame);
+
+            // ---------- INIT ----------
+            function init() {
+                loadPosts();
+                checkLoginState();
+                loadBio();
+                initGame();
+
+                // close modal on overlay click
+                [loginModal, addPostModal, editBioModal].forEach(modal => {
+                    modal.addEventListener('click', (e) => {
+                        if (e.target === modal) toggleModal(modal, false);
+                    });
+                });
+
+                // ESC key closes modals
+                window.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        toggleModal(loginModal, false);
+                        toggleModal(addPostModal, false);
+                        toggleModal(editBioModal, false);
+                    }
+                });
+            }
+
+            init();
+        })();
+    </script>
+</body>
+</html>
